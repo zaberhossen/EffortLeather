@@ -232,6 +232,63 @@
     .about-stats .stat .num { font-family: var(--font-head); font-size: 2rem; color: var(--brown-dark); font-weight: 700; }
     .about-stats .stat .label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
 
+    /* ---------- 7b. VIDEO SHOWCASE ---------- */
+    .videos { background: var(--brown-darkest); color: #e9e1d5; }
+    .videos .section-head h2 { color: var(--white); }
+    .videos .section-head p { color: #c2b39c; }
+    .videos .section-head .eyebrow { color: var(--tan-light); }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .video-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #000;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    /* Uniform 16:9 stage; the video fills it and native controls appear on play. */
+    .video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #000;
+    }
+    /* Poster / play overlay shown before playback */
+    .video-cover {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      background: linear-gradient(rgba(20,12,7,0.30), rgba(20,12,7,0.62));
+      transition: opacity 0.3s ease, background 0.3s ease;
+    }
+    .video-cover:hover { background: linear-gradient(rgba(20,12,7,0.20), rgba(20,12,7,0.52)); }
+    .video-card.playing .video-cover { opacity: 0; visibility: hidden; }
+    .video-cover .play-btn {
+      width: 72px; height: 72px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--tan); color: #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .video-cover:hover .play-btn { transform: scale(1.08); background: var(--tan-light); }
+    .video-cover .play-btn svg { width: 30px; height: 30px; margin-left: 4px; fill: #fff; }
+    .video-cover .video-label {
+      color: var(--white); font-family: var(--font-head);
+      font-size: 1.15rem; text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    @media (max-width: 760px) {
+      .video-grid { grid-template-columns: 1fr; }
+    }
+
     /* ---------- 8. CONTACT / FOOTER ---------- */
     .contact { background: var(--brown-darkest); color: #d9cdb9; padding: 60px 0; }
     .contact .section-head h2 { color: var(--white); }
@@ -336,6 +393,7 @@
           <li><a href="#home" class="active">Home</a></li>
           <li><a href="#about">About Us</a></li>
           <li><a href="#catalog">Product Catalog</a></li>
+          <li><a href="#videos">Videos</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
 
@@ -545,6 +603,54 @@
     </div>
   </section>
 
+  <!-- ============================ VIDEO SHOWCASE ============================ -->
+  <!--
+    HOW TO EDIT VIDEOS:
+    Each <article class="video-card"> holds one video. To add/replace a video,
+    copy a block, change the <source src="..."> path and the .video-label text.
+    Click the play button to start; native controls appear during playback.
+  -->
+  <section class="videos" id="videos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">In Motion</span>
+        <h2>See Our Leather &amp; Craft in Action</h2>
+        <p>A closer look at the material and the work behind it — from hide to finished
+           leather. Tap play to watch.</p>
+      </div>
+
+      <div class="video-grid">
+
+        <article class="video-card">
+          <video preload="metadata" playsinline controls loop muted>
+            <source src="videos/video_01.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-cover">
+            <span class="play-btn" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="video-label">Our Leather Up Close</span>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <video preload="metadata" playsinline controls loop muted>
+            <source src="videos/video_02.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-cover">
+            <span class="play-btn" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="video-label">Craftsmanship in Action</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <!-- ============================ CONTACT / FOOTER ============================ -->
   <footer class="contact" id="contact">
     <div class="container">
@@ -647,7 +753,37 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      /* ---- 4. Auto-update the copyright year ---- */
+      /* ---- 4. Video showcase: click-to-play, one at a time ---- */
+      var videoCards = document.querySelectorAll(".video-card");
+      videoCards.forEach(function (card) {
+        var video = card.querySelector("video");
+        var cover = card.querySelector(".video-cover");
+        if (!video || !cover) return;
+
+        cover.addEventListener("click", function () {
+          /* Pause any other playing video first */
+          videoCards.forEach(function (other) {
+            if (other !== card) {
+              var v = other.querySelector("video");
+              if (v && !v.paused) { v.pause(); }
+              other.classList.remove("playing");
+            }
+          });
+          video.muted = false;      /* unmute since the user chose to play */
+          card.classList.add("playing");
+          video.play();
+        });
+
+        /* Keep the overlay in sync with playback state */
+        video.addEventListener("pause", function () {
+          if (!video.ended) card.classList.remove("playing");
+        });
+        video.addEventListener("play", function () {
+          card.classList.add("playing");
+        });
+      });
+
+      /* ---- 5. Auto-update the copyright year ---- */
       document.getElementById("year").textContent = new Date().getFullYear();
     })();
   </script>
