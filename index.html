@@ -681,7 +681,7 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 28px;
       margin-top: 10px;
     }
@@ -966,6 +966,12 @@
         grid-template-columns: 1fr;
       }
 
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
       .contact-grid {
         grid-template-columns: 1fr;
       }
