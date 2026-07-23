@@ -30,6 +30,9 @@
   <!-- Canonical URL -->
   <link rel="canonical" href="https://effortleathercompany.com/" />
 
+  <!-- Remix Icon CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" />
+
   <!-- ============================================================
        All styles live in this single <style> block so the site is
        easy to copy, test, and edit. To split into a separate file,
@@ -417,6 +420,10 @@
       font-size: 1.5rem;
     }
 
+    .feature .icon i {
+      line-height: 1;
+    }
+
     .feature h3 {
       font-size: 1.2rem;
       margin-bottom: 10px;
@@ -641,11 +648,9 @@
       box-shadow: 0 16px 50px rgba(166, 119, 76, 0.5), inset 0 -2px 8px rgba(0, 0, 0, 0.2);
     }
 
-    .video-cover .play-btn svg {
-      width: 32px;
-      height: 32px;
-      margin-left: 4px;
-      fill: #fff;
+    .video-cover .play-btn i {
+      font-size: 2rem;
+      line-height: 1;
     }
 
     .video-label {
@@ -704,6 +709,10 @@
       font-size: 1.4rem;
       background: var(--tan);
       color: var(--white);
+    }
+
+    .contact-card .icon i {
+      line-height: 1;
     }
 
     .contact-card h3 {
@@ -776,6 +785,10 @@
 
     .to-top:hover {
       background: var(--brown-dark);
+    }
+
+    .to-top i {
+      line-height: 1;
     }
 
     /* ---------- 8b. PRODUCT MODAL ---------- */
@@ -933,6 +946,10 @@
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .modal-nav-btn i {
+      line-height: 1;
     }
 
     .modal-nav-btn:hover:not(:disabled) {
@@ -1158,19 +1175,19 @@
 
       <div class="intro-grid">
         <div class="feature">
-          <div class="icon" aria-hidden="true">&#10022;</div>
+          <div class="icon" aria-hidden="true"><i class="ri-sparkling-2-line"></i></div>
           <h3>Premium Selection</h3>
           <p>Carefully graded cow, buffalo, and goat hides selected for consistency,
             strength, and a flawless surface.</p>
         </div>
         <div class="feature">
-          <div class="icon" aria-hidden="true">&#9878;</div>
+          <div class="icon" aria-hidden="true"><i class="ri-recycle-line"></i></div>
           <h3>Ethical Tanning</h3>
           <p>Rooted in Hazaribagh's tannery heritage, we combine traditional craftsmanship
             with modern, responsible processing.</p>
         </div>
         <div class="feature">
-          <div class="icon" aria-hidden="true">&#9992;</div>
+          <div class="icon" aria-hidden="true"><i class="ri-flight-takeoff-line"></i></div>
           <h3>Global Supply</h3>
           <p>Reliable, on-time delivery of wet-blue, crust, and finished leather to buyers
             across local and international markets.</p>
@@ -1411,9 +1428,7 @@
           </video>
           <div class="video-cover">
             <span class="play-btn" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
+              <i class="ri-play-fill"></i>
             </span>
             <span class="video-label">Craftsmanship in Action</span>
           </div>
@@ -1436,14 +1451,14 @@
       <div class="contact-grid">
         <!-- Address -->
         <div class="contact-card">
-          <div class="icon" aria-hidden="true">&#9873;</div>
+          <div class="icon" aria-hidden="true"><i class="ri-map-pin-line"></i></div>
           <h3>Our Address</h3>
           <p>73, Hazaribagh,<br />Tannery Area,<br />Dhaka, Bangladesh.</p>
         </div>
 
         <!-- Emails with clickable mailto: links -->
         <div class="contact-card">
-          <div class="icon" aria-hidden="true">&#9993;</div>
+          <div class="icon" aria-hidden="true"><i class="ri-mail-line"></i></div>
           <h3>Email Us</h3>
           <p>
             <a href="mailto:effortleather85@gmail.com">effortleather85@gmail.com</a><br />
@@ -1453,7 +1468,7 @@
 
         <!-- Phone / WhatsApp -->
         <div class="contact-card">
-          <div class="icon" aria-hidden="true">&#9742;</div>
+          <div class="icon" aria-hidden="true"><i class="ri-phone-line"></i></div>
           <h3>Call / WhatsApp</h3>
           <p>
             <a href="tel:+8801716553891">+880 17 1655 3891</a><br />
@@ -1463,7 +1478,7 @@
 
         <!-- Quick note / CTA -->
         <!-- <div class="contact-card">
-          <div class="icon" aria-hidden="true">&#9998;</div>
+          <div class="icon" aria-hidden="true"><i class="ri-quill-pen-line"></i></div>
           <h3>Trade Enquiries</h3>
           <p>For bulk orders and export enquiries, email us with your specifications and
             we will respond promptly.</p>
@@ -1493,20 +1508,20 @@
       </div>
       <div class="modal-navigation">
         <button class="modal-nav-btn" id="modalPrev" aria-label="Previous product">
-          <span>&#10094;</span> Previous
+          <i class="ri-arrow-left-s-line" aria-hidden="true"></i> Previous
         </button>
         <span class="modal-counter">
           <span id="modalCounter">1</span> / <span id="modalTotal">10</span>
         </span>
         <button class="modal-nav-btn" id="modalNext" aria-label="Next product">
-          Next <span>&#10095;</span>
+          Next <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
         </button>
       </div>
     </div>
   </div>
 
   <!-- Back-to-top button -->
-  <button class="to-top" id="toTop" aria-label="Back to top">&#8593;</button>
+  <button class="to-top" id="toTop" aria-label="Back to top"><i class="ri-arrow-up-line" aria-hidden="true"></i></button>
 
   <!-- ============================================================
        All JavaScript lives in this single <script> block.
