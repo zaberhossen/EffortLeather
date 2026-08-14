@@ -1,0 +1,93 @@
+[
+  {
+    "id": "1",
+    "tag": "Crust",
+    "title": "Cow Crust Upper Leather",
+    "description": "Premium full-hide leather ideal for shoe uppers, boots, and quality footwear construction.",
+    "image": "/images/12.jpeg"
+  },
+  {
+    "id": "2",
+    "tag": "Crust",
+    "title": "Cow Crust Lining Leather",
+    "description": "Smooth, durable full-hide leather for footwear and goods.",
+    "image": "/images/01.jpeg"
+  },
+  {
+    "id": "3",
+    "tag": "Vegetable Tanned",
+    "title": "Vegetable Tanned Leather",
+    "description": "Naturally tanned hides, ideal for bags, belts, and saddlery.",
+    "image": "/images/02.jpeg"
+  },
+  {
+    "id": "4",
+    "tag": "Finished",
+    "title": "Aniline Finished Leather",
+    "description": "Rich, high-gloss dyed leather in a range of colors.",
+    "image": "/images/09.jpeg"
+  },
+  {
+    "id": "5",
+    "tag": "Finished",
+    "title": "Finished Leather",
+    "description": "Premium processed leather with polished surface, ready for end-product manufacturing.",
+    "image": "/images/04.jpeg"
+  },
+  {
+    "id": "6",
+    "tag": "Crust",
+    "title": "Goat Crust Leather",
+    "description": "Durable leather from goat hides, suitable for various leather goods.",
+    "image": "/images/03.jpeg"
+  },
+  {
+    "id": "7",
+    "tag": "Crust",
+    "title": "Buffalo Crust for Belt",
+    "description": "Sturdy buffalo leather crust, ideal for belts, straps, and durable leather accessories.",
+    "image": "/images/19.jpeg"
+  },
+  {
+    "id": "8",
+    "tag": "Nappa",
+    "title": "Upholstery Nappa",
+    "description": "Soft, supple leather for furniture and automotive interiors.",
+    "image": "/images/06.jpeg"
+  },
+  {
+    "id": "9",
+    "tag": "Split",
+    "title": "Cow Wet Blue Split Leather",
+    "description": "Fine-napped suede and splits for garments and linings.",
+    "image": "/images/07.jpeg"
+  },
+  {
+    "id": "10",
+    "tag": "Wet Blue",
+    "title": "Cow Wet Blue Split Leather",
+    "description": "Chrome-tanned hides supplied for further processing.",
+    "image": "/images/15.jpeg"
+  },
+  {
+    "id": "11",
+    "tag": "Full Grain",
+    "title": "Full Grain Leather",
+    "description": "Top-quality grain leather with natural texture retained.",
+    "image": "/images/18.jpeg"
+  },
+  {
+    "id": "12",
+    "tag": "Lining",
+    "title": "Lining Leather",
+    "description": "Thick, firm leather cut for linings, soles, harnesses, and heavy goods.",
+    "image": "/images/13.jpeg"
+  },
+  {
+    "id": "13",
+    "tag": "Vegetable Tanned",
+    "title": "Full Veg Tanning Leather",
+    "description": "Naturally vegetable-tanned hides with rich patina development, perfect for artisan crafts.",
+    "image": "/images/20.jpeg"
+  }
+]

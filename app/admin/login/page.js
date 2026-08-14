@@ -1,0 +1,54 @@
+import { loginAction } from "../actions";
+
+export const metadata = {
+  title: "Admin Login | Effort Leather Company",
+  robots: "noindex, nofollow",
+};
+
+const ERRORS = {
+  invalid: "Incorrect email or password. Please try again.",
+  forbidden: "That account is not authorised to manage this catalogue.",
+  missing: "Enter both your email and password.",
+};
+
+export default function LoginPage({ searchParams }) {
+  const error = ERRORS[searchParams?.error];
+
+  return (
+    <div className="admin-login-wrap">
+      <div className="admin-login-card">
+        <h1>Admin Login</h1>
+        <p className="sub">Sign in to manage the Effort Leather product catalog.</p>
+
+        {error && <div className="admin-error">{error}</div>}
+
+        <form action={loginAction}>
+          <div className="admin-field">
+            <label htmlFor="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autoFocus
+              autoComplete="username"
+            />
+          </div>
+          <div className="admin-field">
+            <label htmlFor="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              autoComplete="current-password"
+            />
+          </div>
+          <button type="submit" className="admin-btn" style={{ width: "100%" }}>
+            Log In
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
