@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
-import { updateSession } from "@/lib/supabase/middleware";
-import { isAllowedAdmin } from "@/lib/admin-allowlist";
+// Relative, not "@/..." — Vercel compiles middleware into a standalone Edge
+// Function and that step does not resolve the jsconfig.json path alias.
+import { updateSession } from "./lib/supabase/middleware";
+import { isAllowedAdmin } from "./lib/admin-allowlist";
 
 const LOGIN_PATH = "/admin/login";
 

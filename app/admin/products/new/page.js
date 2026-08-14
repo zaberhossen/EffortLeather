@@ -17,8 +17,10 @@ export default async function NewProductPage() {
     <div className="admin">
       <AdminHeader />
       <main className="admin-main">
-        <h1>Add Product</h1>
-        <ProductForm action={createProductAction} submitLabel="Create Product" />
+        <div className="admin-form-wrap">
+          <h1>Add Product</h1>
+          <ProductForm action={createProductAction} submitLabel="Create Product" />
+        </div>
       </main>
     </div>
   );

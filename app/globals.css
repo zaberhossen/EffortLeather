@@ -1201,6 +1201,13 @@ table.admin-table {
   color: #7d2e1f;
 }
 
+/* Centres the heading and the form together on the add / edit pages, instead of
+   leaving them pinned to the left edge of the 1000px admin column. */
+.admin-form-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
 .admin-card {
   background: var(--white);
   border-radius: var(--radius);
