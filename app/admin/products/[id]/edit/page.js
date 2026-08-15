@@ -25,7 +25,12 @@ export default async function EditProductPage({ params }) {
       <main className="admin-main">
         <div className="admin-form-wrap">
           <h1>Edit Product</h1>
-          <ProductForm action={updateWithId} product={product} submitLabel="Save Changes" />
+          <ProductForm
+            action={updateWithId}
+            product={product}
+            submitLabel="Save Changes"
+            pendingLabel="Saving…"
+          />
         </div>
       </main>
     </div>

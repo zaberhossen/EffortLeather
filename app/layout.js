@@ -1,5 +1,10 @@
 import "./globals.css";
 
+// Absolute URL on purpose: social crawlers and Google do not resolve relative
+// paths, and this one does not depend on metadataBase being reachable.
+const OG_IMAGE =
+  "https://ydjqsrydqbvjvnkxwyfd.supabase.co/storage/v1/object/public/general/effort_leather_company.jpeg";
+
 export const metadata = {
   metadataBase: new URL("https://effortleathercompany.com"),
   title: "Effort Leather Company | Premier Provider of All Kinds of Leather",
@@ -20,8 +25,11 @@ export const metadata = {
     url: "https://effortleathercompany.com/",
     images: [
       {
-        url: "/images/effort_leather_logo.jpeg",
-        alt: "Effort Leather Company Logo",
+        url: OG_IMAGE,
+        width: 2788,
+        height: 1536,
+        type: "image/jpeg",
+        alt: "Effort Leather Company",
       },
     ],
   },
@@ -30,7 +38,7 @@ export const metadata = {
     title: "Effort Leather Company | Premier Provider of All Kinds of Leather",
     description:
       "Premium leather supplier from Hazaribagh, Dhaka. Cow, buffalo, and goat leather for global markets.",
-    images: ["/images/effort_leather_logo.jpeg"],
+    images: [OG_IMAGE],
   },
 };
 
@@ -38,7 +46,7 @@ const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Effort Leather Company",
-  image: "images/effort_leather_logo.jpeg",
+  image: OG_IMAGE,
   description:
     "Premier provider of all kinds of leather - cow, buffalo, goat hides, vegetable tanned, crust, and wet-blue leather",
   url: "https://effortleathercompany.com/",
@@ -66,7 +74,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Effort Leather Company",
   url: "https://effortleathercompany.com/",
-  logo: "images/effort_leather_logo.jpeg",
+  logo: "https://ydjqsrydqbvjvnkxwyfd.supabase.co/storage/v1/object/public/product/effort_leather_logo.jpeg",
   description:
     "Hazaribagh-based leather supplier providing premium leather products for global markets",
   foundingDate: "2020",

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import SubmitButton from "./SubmitButton";
 
-export default function ProductForm({ action, product, submitLabel }) {
+export default function ProductForm({ action, product, submitLabel, pendingLabel }) {
   return (
     <form action={action} className="admin-card">
       {product?.image && (
@@ -64,9 +65,7 @@ export default function ProductForm({ action, product, submitLabel }) {
       </div>
 
       <div className="admin-actions">
-        <button type="submit" className="admin-btn">
-          {submitLabel}
-        </button>
+        <SubmitButton label={submitLabel} pendingLabel={pendingLabel} />
         <Link href="/admin" className="admin-btn secondary">
           Cancel
         </Link>
