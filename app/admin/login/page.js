@@ -11,8 +11,9 @@ const ERRORS = {
   missing: "Enter both your email and password.",
 };
 
-export default function LoginPage({ searchParams }) {
-  const error = ERRORS[searchParams?.error];
+export default async function LoginPage({ searchParams }) {
+  const { error: errorCode } = await searchParams;
+  const error = ERRORS[errorCode];
 
   return (
     <div className="admin-login-wrap">

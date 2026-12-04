@@ -14,7 +14,8 @@ export const metadata = {
 
 export default async function EditProductPage({ params }) {
   await requireAdmin();
-  const product = await getProductById(params.id);
+  const { id } = await params;
+  const product = await getProductById(id);
   if (!product) notFound();
 
   const updateWithId = updateProductAction.bind(null, product.id);

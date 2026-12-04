@@ -25,7 +25,7 @@ export async function loginAction(formData) {
 
   if (!email || !password) redirect("/admin/login?error=missing");
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) redirect("/admin/login?error=invalid");
@@ -41,7 +41,7 @@ export async function loginAction(formData) {
 }
 
 export async function logoutAction() {
-  const supabase = createClient();
+  const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/admin/login");
 }
