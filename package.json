@@ -34,5 +34,6 @@
       "esbuild",
       "workerd"
     ]
-  }
+  },
+  "packageManager": "pnpm@11.9.0"
 }
