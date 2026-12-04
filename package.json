@@ -4,14 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "opennextjs-cloudflare build",
+    "build:next": "next build",
     "build:cf": "opennextjs-cloudflare build",
     "start": "next start",
     "lint": "next lint",
     "seed:products": "node scripts/seed-products.mjs",
     "upload:images": "node scripts/upload-images.mjs",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "pnpm build && opennextjs-cloudflare deploy",
+    "preview": "pnpm build && opennextjs-cloudflare preview",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv env.d.ts",
     "typecheck": "tsc --noEmit"
   },
