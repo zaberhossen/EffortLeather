@@ -1,0 +1,4 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+# Allow post-install build scripts for Cloudflare/wrangler native packages.
