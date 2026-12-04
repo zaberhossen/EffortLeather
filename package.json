@@ -27,5 +27,8 @@
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.0.0",
     "wrangler": "^4.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "workerd"]
   }
 }
