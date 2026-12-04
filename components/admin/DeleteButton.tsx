@@ -2,7 +2,13 @@
 
 import { useTransition } from "react";
 
-export default function DeleteButton({ id, title, action }) {
+interface DeleteButtonProps {
+  id: string;
+  title: string;
+  action: (id: string) => Promise<void>;
+}
+
+export default function DeleteButton({ id, title, action }: DeleteButtonProps) {
   const [isPending, startTransition] = useTransition();
 
   function handleClick() {

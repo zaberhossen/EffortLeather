@@ -9,7 +9,7 @@ import { uploadProductImage, removeImageIfUnused } from "@/lib/storage";
 
 const DEFAULT_IMAGE = "/images/effort_leather_logo.jpeg";
 
-async function resolveImage(formData) {
+async function resolveImage(formData: FormData): Promise<string | null> {
   const uploaded = await uploadProductImage(formData.get("image"));
   if (uploaded) return uploaded;
 
@@ -19,7 +19,7 @@ async function resolveImage(formData) {
   return null;
 }
 
-export async function loginAction(formData) {
+export async function loginAction(formData: FormData): Promise<void> {
   const email = String(formData.get("email") || "").trim();
   const password = String(formData.get("password") || "");
 
@@ -40,13 +40,13 @@ export async function loginAction(formData) {
   redirect("/admin");
 }
 
-export async function logoutAction() {
+export async function logoutAction(): Promise<void> {
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/admin/login");
 }
 
-export async function createProductAction(formData) {
+export async function createProductAction(formData: FormData): Promise<void> {
   await requireAdmin();
 
   const image = (await resolveImage(formData)) || DEFAULT_IMAGE;
@@ -63,7 +63,7 @@ export async function createProductAction(formData) {
   redirect("/admin");
 }
 
-export async function updateProductAction(id, formData) {
+export async function updateProductAction(id: string, formData: FormData): Promise<void> {
   await requireAdmin();
 
   const existing = await getProductById(id);
@@ -86,7 +86,7 @@ export async function updateProductAction(id, formData) {
   redirect("/admin");
 }
 
-export async function deleteProductAction(id) {
+export async function deleteProductAction(id: string): Promise<void> {
   await requireAdmin();
 
   const existing = await getProductById(id);

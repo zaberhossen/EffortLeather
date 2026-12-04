@@ -14,7 +14,7 @@ export default function Header() {
   const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
-    const sections = document.querySelectorAll("section[id], footer[id]");
+    const sections = document.querySelectorAll<HTMLElement>("section[id], footer[id]");
 
     function onScroll() {
       const pos = window.scrollY + 120;

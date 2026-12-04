@@ -6,7 +6,7 @@ import { countProductsUsingImage } from "@/lib/products";
 
 export const PRODUCT_BUCKET = "product";
 
-const ALLOWED_TYPES = {
+const ALLOWED_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
@@ -17,7 +17,7 @@ export const IMAGE_TYPE_ERROR = "Only JPEG, PNG, or WEBP images are allowed";
 
 const PUBLIC_PREFIX = `/storage/v1/object/public/${PRODUCT_BUCKET}/`;
 
-export function publicUrlFor(objectName) {
+export function publicUrlFor(objectName: string): string {
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}${PUBLIC_PREFIX}${objectName}`;
 }
 
@@ -25,7 +25,7 @@ export function publicUrlFor(objectName) {
  * Object name for a bucket URL, or null when the value points somewhere else
  * (a local /images/... path, or an external URL typed into the admin form).
  */
-export function objectNameFromUrl(url) {
+export function objectNameFromUrl(url: unknown): string | null {
   if (typeof url !== "string") return null;
   const index = url.indexOf(PUBLIC_PREFIX);
   if (index === -1) return null;
@@ -39,7 +39,9 @@ export function objectNameFromUrl(url) {
  * Returns null when no file was actually selected, so callers can fall back to
  * a pasted URL or the existing image.
  */
-export async function uploadProductImage(file) {
+export async function uploadProductImage(
+  file: FormDataEntryValue | null
+): Promise<string | null> {
   if (!file || typeof file === "string" || file.size === 0) return null;
 
   const ext = ALLOWED_TYPES[file.type];
@@ -65,7 +67,7 @@ export async function uploadProductImage(file) {
  * (local paths, external URLs). Never throws — losing a product because its
  * orphaned image could not be removed would be the worse outcome.
  */
-export async function deleteProductImage(url) {
+export async function deleteProductImage(url: string): Promise<boolean> {
   const objectName = objectNameFromUrl(url);
   if (!objectName) return false;
 
@@ -84,7 +86,10 @@ export async function deleteProductImage(url) {
  * Delete an image only once nothing references it. `exceptId` is the product
  * being deleted or re-imaged, which should not count as a reference.
  */
-export async function removeImageIfUnused(image, exceptId) {
+export async function removeImageIfUnused(
+  image: string,
+  exceptId?: string
+): Promise<boolean> {
   if (!objectNameFromUrl(image)) return false;
   if ((await countProductsUsingImage(image, exceptId)) > 0) return false;
   return deleteProductImage(image);

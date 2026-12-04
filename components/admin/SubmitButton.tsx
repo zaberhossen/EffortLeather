@@ -8,7 +8,13 @@ import { useFormStatus } from "react-dom";
  * Must be rendered *inside* the <form> it belongs to — useFormStatus reads the
  * status of the nearest form ancestor, and returns pending: false anywhere else.
  */
-export default function SubmitButton({ label, pendingLabel = "Working…" }) {
+export default function SubmitButton({
+  label,
+  pendingLabel = "Working…",
+}: {
+  label: string;
+  pendingLabel?: string;
+}) {
   const { pending } = useFormStatus();
 
   return (

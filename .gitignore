@@ -27,3 +27,7 @@ yarn-error.log*
 # opennext / cloudflare build output
 /.open-next/
 /.wrangler/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

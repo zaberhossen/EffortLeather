@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
 
 // Absolute URL on purpose: social crawlers and Google do not resolve relative
@@ -5,7 +7,7 @@ import "./globals.css";
 const OG_IMAGE =
   "https://ydjqsrydqbvjvnkxwyfd.supabase.co/storage/v1/object/public/general/effort_leather_company.jpeg";
 
-export const metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL("https://effortleathercompany.com"),
   title: "Effort Leather Company | Premier Provider of All Kinds of Leather",
   description:
@@ -86,7 +88,7 @@ const organizationJsonLd = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>

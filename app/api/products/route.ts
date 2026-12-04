@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { getProducts, createProduct } from "@/lib/products";
 import { isAuthenticated } from "@/lib/auth";
 
@@ -9,7 +9,7 @@ export async function GET() {
   return NextResponse.json(products);
 }
 
-export async function POST(request) {
+export async function POST(request: NextRequest) {
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

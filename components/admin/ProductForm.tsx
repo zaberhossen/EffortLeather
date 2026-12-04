@@ -1,7 +1,20 @@
 import Link from "next/link";
 import SubmitButton from "./SubmitButton";
+import type { Product } from "@/lib/types";
 
-export default function ProductForm({ action, product, submitLabel, pendingLabel }) {
+interface ProductFormProps {
+  action: (formData: FormData) => Promise<void>;
+  product?: Product;
+  submitLabel: string;
+  pendingLabel: string;
+}
+
+export default function ProductForm({
+  action,
+  product,
+  submitLabel,
+  pendingLabel,
+}: ProductFormProps) {
   return (
     <form action={action} className="admin-card">
       {product?.image && (

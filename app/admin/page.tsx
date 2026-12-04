@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getProducts } from "@/lib/products";
 import { requireAdmin } from "@/lib/auth";
@@ -7,7 +8,7 @@ import DeleteButton from "@/components/admin/DeleteButton";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Admin · Products | Effort Leather Company",
   robots: "noindex, nofollow",
 };

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AdminHeader from "@/components/admin/AdminHeader";
 import ProductForm from "@/components/admin/ProductForm";
@@ -7,12 +8,16 @@ import { updateProductAction } from "../../../actions";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Edit Product | Effort Leather Admin",
   robots: "noindex, nofollow",
 };
 
-export default async function EditProductPage({ params }) {
+export default async function EditProductPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   await requireAdmin();
   const { id } = await params;
   const product = await getProductById(id);

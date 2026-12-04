@@ -1,11 +1,13 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { getProductById, updateProduct, deleteProduct } from "@/lib/products";
 import { isAuthenticated } from "@/lib/auth";
 import { removeImageIfUnused } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request, { params }) {
+type Context = { params: Promise<{ id: string }> };
+
+export async function GET(_request: NextRequest, { params }: Context) {
   const { id } = await params;
   const product = await getProductById(id);
   if (!product) {
@@ -14,7 +16,7 @@ export async function GET(request, { params }) {
   return NextResponse.json(product);
 }
 
-export async function PUT(request, { params }) {
+export async function PUT(request: NextRequest, { params }: Context) {
   const { id } = await params;
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -27,7 +29,7 @@ export async function PUT(request, { params }) {
   return NextResponse.json(product);
 }
 
-export async function DELETE(request, { params }) {
+export async function DELETE(_request: NextRequest, { params }: Context) {
   const { id } = await params;
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

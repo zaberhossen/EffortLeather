@@ -1,6 +1,7 @@
 import "server-only";
 
 import { redirect } from "next/navigation";
+import type { User } from "@supabase/supabase-js";
 
 import { createClient } from "@/lib/supabase/server";
 import { isAllowedAdmin } from "@/lib/admin-allowlist";
@@ -12,7 +13,7 @@ export { isAllowedAdmin };
  * Returns null otherwise, so callers cannot accidentally treat any signed-in
  * user as an admin.
  */
-export async function getAdminUser() {
+export async function getAdminUser(): Promise<User | null> {
   const supabase = await createClient();
 
   // getUser() revalidates the token with Supabase, unlike getSession(), which
@@ -25,7 +26,7 @@ export async function getAdminUser() {
   return user;
 }
 
-export async function isAuthenticated() {
+export async function isAuthenticated(): Promise<boolean> {
   return (await getAdminUser()) !== null;
 }
 
@@ -36,7 +37,7 @@ export async function isAuthenticated() {
  * protects the data: server actions are their own entry points, and a future
  * change to the middleware matcher should not silently expose a page.
  */
-export async function requireAdmin() {
+export async function requireAdmin(): Promise<User> {
   const user = await getAdminUser();
   if (!user) redirect("/admin/login");
   return user;

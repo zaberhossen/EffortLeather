@@ -5,10 +5,10 @@ import { useRef, useState } from "react";
 const VIDEOS = [{ src: "/videos/video_02.mp4", label: "Craftsmanship in Action" }];
 
 export default function VideoShowcase() {
-  const [playingIndex, setPlayingIndex] = useState(null);
-  const videoRefs = useRef([]);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  function handlePlay(index) {
+  function handlePlay(index: number) {
     videoRefs.current.forEach((video, i) => {
       if (video && i !== index && !video.paused) video.pause();
     });
@@ -39,7 +39,9 @@ export default function VideoShowcase() {
               key={v.src}
             >
               <video
-                ref={(el) => (videoRefs.current[index] = el)}
+                ref={(el) => {
+                  videoRefs.current[index] = el;
+                }}
                 preload="metadata"
                 playsInline
                 controls

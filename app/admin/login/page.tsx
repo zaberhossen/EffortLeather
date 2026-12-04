@@ -1,19 +1,24 @@
+import type { Metadata } from "next";
 import { loginAction } from "../actions";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Admin Login | Effort Leather Company",
   robots: "noindex, nofollow",
 };
 
-const ERRORS = {
+const ERRORS: Record<string, string> = {
   invalid: "Incorrect email or password. Please try again.",
   forbidden: "That account is not authorised to manage this catalogue.",
   missing: "Enter both your email and password.",
 };
 
-export default async function LoginPage({ searchParams }) {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string | string[] }>;
+}) {
   const { error: errorCode } = await searchParams;
-  const error = ERRORS[errorCode];
+  const error = typeof errorCode === "string" ? ERRORS[errorCode] : undefined;
 
   return (
     <div className="admin-login-wrap">

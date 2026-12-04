@@ -1,22 +1,23 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
 import { uploadProductImage, IMAGE_TYPE_ERROR } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(request) {
+export async function POST(request: NextRequest) {
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const formData = await request.formData();
 
-  let url;
+  let url: string | null;
   try {
     url = await uploadProductImage(formData.get("image"));
   } catch (error) {
-    const status = error.message === IMAGE_TYPE_ERROR ? 400 : 500;
-    return NextResponse.json({ error: error.message }, { status });
+    const message = error instanceof Error ? error.message : String(error);
+    const status = message === IMAGE_TYPE_ERROR ? 400 : 500;
+    return NextResponse.json({ error: message }, { status });
   }
 
   if (!url) {
