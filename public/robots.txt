@@ -7,7 +7,7 @@ Disallow: /admin/
 Disallow: /private/
 
 # Specify sitemap location
-Sitemap: https://effortleathercompany.com/sitemap.xml
+Sitemap: https://effortleather.bd/sitemap.xml
 
 # Crawl delay (in seconds) - adjust based on your server capacity
 Crawl-delay: 1

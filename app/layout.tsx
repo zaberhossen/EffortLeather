@@ -8,7 +8,7 @@ const OG_IMAGE =
   "https://ydjqsrydqbvjvnkxwyfd.supabase.co/storage/v1/object/public/general/effort_leather_company.jpeg";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://effortleathercompany.com"),
+  metadataBase: new URL("https://effortleather.bd"),
   title: "Effort Leather Company | Premier Provider of All Kinds of Leather",
   description:
     "Effort Leather Company — Premier provider of all kinds of leather. Based in Hazaribagh, Dhaka's renowned tannery area, supplying premium finished, crust, and wet-blue leather to global and local markets.",
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
   authors: [{ name: "Effort Leather Company" }],
   robots: "index, follow",
   alternates: {
-    canonical: "https://effortleathercompany.com/",
+    canonical: "https://effortleather.bd/",
   },
   openGraph: {
     type: "website",
     title: "Effort Leather Company | Premier Provider of All Kinds of Leather",
     description:
       "Premium leather supplier from Hazaribagh, Dhaka. Offering cow, buffalo, goat hides, vegetable tanned, crust, and wet-blue leather for global markets.",
-    url: "https://effortleathercompany.com/",
+    url: "https://effortleather.bd/",
     images: [
       {
         url: OG_IMAGE,
@@ -51,7 +51,7 @@ const localBusinessJsonLd = {
   image: OG_IMAGE,
   description:
     "Premier provider of all kinds of leather - cow, buffalo, goat hides, vegetable tanned, crust, and wet-blue leather",
-  url: "https://effortleathercompany.com/",
+  url: "https://effortleather.bd/",
   telephone: "+8801716553891",
   email: "effortleather85@gmail.com",
   address: {
@@ -75,7 +75,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Effort Leather Company",
-  url: "https://effortleathercompany.com/",
+  url: "https://effortleather.bd/",
   logo: "https://ydjqsrydqbvjvnkxwyfd.supabase.co/storage/v1/object/public/product/effort_leather_logo.jpeg",
   description:
     "Hazaribagh-based leather supplier providing premium leather products for global markets",
